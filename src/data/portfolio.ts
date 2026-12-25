@@ -86,6 +86,44 @@ export const siteConfig = {
 
 export const projects: Project[] = [
   {
+    slug: "wound-seg-edge",
+    title: "wound-seg-edge",
+    shortDescription:
+      "Real-time wound segmentation & tissue proxy analysis using YOLO11n-seg (0.940 mAP@50), ONNX Runtime (95.5 ms CPU), and 3.3 MB INT8 LiteRT/TFLite.",
+    role: "Applied AI & Edge Deployment",
+    year: "2026",
+    tags: [
+      "Python",
+      "PyTorch",
+      "YOLO11n-seg",
+      "ONNX Runtime",
+      "LiteRT/TFLite",
+      "OpenCV",
+    ],
+    featuredPattern: "sunburst",
+    image: "/images/project-wound-seg.jpg",
+    heroSummary:
+      "Fine-tuned YOLO11n-seg on 2,760 clinical wound image-mask pairs (Medetec, FUSeg, WSNet) and packaged pre-trained ONNX (laptop) and 3.3 MB INT8 LiteRT/TFLite (mobile) models with a zero-dependency live camera web UI.",
+    challenge:
+      "Running instance segmentation on consumer laptops and mobile devices requires balancing clinical mask accuracy against tight model size and CPU inference latency without GPU hardware.",
+    solution:
+      "Fine-tuned YOLO11n-seg on 2,760 image-mask pairs, exported simplified ONNX weights for 95.5 ms CPU inference, quantized to INT8 LiteRT/TFLite (3.3 MB, 3.4× smaller than FP32), and built a zero-dependency ThreadingHTTPServer web UI with HSV/CIE-LAB tissue proxy analysis (granulation, slough, necrosis).",
+    resultsHeadline: "0.940 Mask mAP@50 & 3.3 MB INT8 mobile model",
+    resultsDescription:
+      "Evaluated on 552 validation images (644 wound instances), reaching 0.914 precision, 0.874 recall, 0.940 mAP@50, and 0.680 mAP@50-95 with 95.5 ms CPU inference via ONNX Runtime.",
+    metrics: [
+      { label: "Mask mAP@50", value: "0.940" },
+      { label: "INT8 Mobile", value: "3.3 MB" },
+      { label: "ONNX CPU", value: "95.5 ms" },
+    ],
+    architectureNote: {
+      highlight: "YOLO11n-seg → ONNX (11.1 MB) & INT8 LiteRT (3.3 MB)",
+      detail:
+        "Combines real-time instance segmentation with HSV + CIE-LAB color analysis inside the predicted mask for granulation, slough, and necrosis proxy estimates. Research/prototyping only.",
+    },
+    repoUrl: "https://github.com/Pritampy/wound-seg-edge",
+  },
+  {
     slug: "lipguard-deepfake-cascade",
     title: "LipGuard & Anti-Spoofing Cascade",
     shortDescription:
@@ -152,6 +190,7 @@ export const projects: Project[] = [
       detail:
         "Bridges online payment state with physical entrance fingerprint and card access control in real time.",
     },
+    liveUrl: "https://fitness-points.netlify.app/",
   },
   {
     slug: "brain-tumor-detection",
