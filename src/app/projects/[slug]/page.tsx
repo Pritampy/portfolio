@@ -59,7 +59,7 @@ async function ProjectDetailContent({
       <section className="border-b border-border">
         <div className="container-wrapper section-padding-y space-y-10">
           <Link
-            href="/#projects"
+            href="/projects"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />

@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/portfolio";
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects" },
   { label: "About me", href: "/#about-me" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },

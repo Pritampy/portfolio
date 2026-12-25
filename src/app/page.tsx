@@ -45,7 +45,7 @@ export default function HomePage() {
                   Contact me
                 </Link>
                 <Link
-                  href="/#projects"
+                  href="/projects"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "lg" }),
                     "w-full text-foreground/90 hover:text-foreground lg:w-auto"
@@ -86,6 +86,15 @@ export default function HomePage() {
           </FadeIn>
 
           <PortfolioBento projects={featuredProjects} />
+
+          <div className="flex justify-center pt-2">
+            <Link
+              href="/projects"
+              className={buttonVariants({ variant: "secondary", size: "lg" })}
+            >
+              View all {projects.length} projects
+            </Link>
+          </div>
         </div>
       </section>
       <ScanDivider />

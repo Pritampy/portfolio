@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const navLinks = [
-  { label: "Projects", href: "/#projects", matchPrefix: "/projects", index: "01" },
+  { label: "Projects", href: "/projects", matchPrefix: "/projects", index: "01" },
   { label: "About me", href: "/#about-me", index: "02" },
   { label: "Blog", href: "/blog", matchPrefix: "/blog", index: "03" },
   { label: "FAQ", href: "/#faq", index: "04" },
