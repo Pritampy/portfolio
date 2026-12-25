@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ProjectArtwork } from "@/components/artwork";
 import {
@@ -74,16 +74,24 @@ export function PortfolioBento({ projects }: { projects: Project[] }) {
               <CardHeader className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "size-1.5 rounded-full transition-colors",
-                          isActive ? "bg-foreground" : "bg-muted-foreground/60"
-                        )}
-                      />
-                      {project.year}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "size-1.5 rounded-full transition-colors",
+                            isActive ? "bg-foreground" : "bg-muted-foreground/60"
+                          )}
+                        />
+                        {project.year}
+                      </span>
+                      {!project.repoUrl && (
+                        <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                          <Lock className="size-2.5" aria-hidden="true" />
+                          Proprietary
+                        </span>
+                      )}
+                    </div>
                     <CardTitle>{project.title}</CardTitle>
                   </div>
                   <ArrowUpRight
@@ -112,7 +120,7 @@ export function PortfolioBento({ projects }: { projects: Project[] }) {
                   fit="contain"
                   className={
                     isFeatured
-                      ? "h-64 w-full shrink-0 flex-1 lg:min-h-[400px]"
+                      ? "h-48 min-h-[192px] w-full sm:h-64 lg:h-auto lg:min-h-[400px] lg:flex-1"
                       : "h-48 w-full shrink-0 lg:h-[200px]"
                   }
                 />

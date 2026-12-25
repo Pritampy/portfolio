@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { VisitorCount } from "@/components/visitor-count";
 import { siteConfig } from "@/data/portfolio";
 
 const footerLinks = [
@@ -96,6 +97,7 @@ export function Footer() {
             Copyright {siteConfig.copyrightYear} © {siteConfig.name}
           </p>
           <div className="flex flex-wrap items-center gap-6">
+            <VisitorCount />
             <Link href="/legal-page" className="hover:text-foreground transition-colors">
               Privacy Policy
             </Link>

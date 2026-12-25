@@ -162,6 +162,188 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "brain-tumor-detection",
+    title: "Brain Tumor Detection (MRI + Radiomics)",
+    shortDescription:
+      "Published final-year MRI classifier combining VGG19 deep learning with texture, shape & intensity radiomics (92–95% accuracy).",
+    role: "Final Year Research Project · EIILM Kolkata",
+    year: "2023",
+    tags: ["Python", "TensorFlow/Keras", "VGG19", "OpenCV", "Flask", "Radiomics"],
+    featuredPattern: "waves",
+    image: "/images/project-mri.jpg",
+    heroSummary:
+      "Automated classifier for benign and malignant brain tumors from MRI scans combining a VGG19 CNN with radiomics-inspired feature extraction and a Flask inference API.",
+    challenge:
+      "Low-contrast and artifact-affected MRI scans often degrade pure CNN accuracy, while heavy architectures create deployment overhead for clinical workflows.",
+    solution:
+      "Applied denoising, skull-stripping, intensity normalization, and augmentation; benchmarked VGG19 against ResNet50 and MobileNetV2; fused texture, shape, and intensity radiomics features; and built a real-time Flask inference service.",
+    resultsHeadline: "92–95% accuracy & published research",
+    resultsDescription:
+      "Achieved 92–95% accuracy across independent test sets and published the findings in the university's annual research magazine (Innovation Section).",
+    metrics: [
+      { label: "Test Accuracy", value: "92–95%" },
+      { label: "Backbone", value: "VGG19" },
+      { label: "Publication", value: "Innovation" },
+    ],
+    architectureNote: {
+      highlight: "VGG19 CNN + Radiomics + Flask",
+      detail:
+        "Selected VGG19 for the best accuracy-to-complexity trade-off and reinforced robustness on noisy scans with radiomics features.",
+    },
+  },
+  {
+    slug: "mer-voice-agent",
+    title: "15-Language Clinical Voice Agent (MER)",
+    shortDescription:
+      "Multilingual medical examination report (MER) voice agent built with FastAPI, GPT-4o-mini, and ElevenLabs with follow-up questioning and second-speaker detection.",
+    role: "SDE (Backend & Applied AI) · CarePlix",
+    year: "2023–Present",
+    tags: ["Python", "FastAPI", "GPT-4o-mini", "ElevenLabs", "Speech AI"],
+    featuredPattern: "grid",
+    image: "/images/project-lipguard.jpg",
+    heroSummary:
+      "Built a 15-language medical examination report (MER) voice agent automating structured clinical interviews with dynamic follow-up questioning and second-speaker detection.",
+    challenge:
+      "Single-language manual medical examination interviews slowed insurance onboarding and clinical intake across diverse regional languages while leaving room for proxy/second-speaker interference.",
+    solution:
+      "Engineered a FastAPI voice orchestration backend combining GPT-4o-mini for dynamic medical follow-ups, ElevenLabs for natural multilingual speech, and speaker-aware detection to flag second speakers in real time.",
+    resultsHeadline: "15-language automated clinical voice intake",
+    resultsDescription:
+      "Streamlined multilingual medical examination report (MER) workflows in production with real-time follow-up questioning and speaker integrity checks.",
+    metrics: [
+      { label: "Languages", value: "15" },
+      { label: "Backend", value: "FastAPI" },
+      { label: "LLM", value: "GPT-4o-mini" },
+    ],
+    architectureNote: {
+      highlight: "FastAPI + GPT-4o-mini + ElevenLabs",
+      detail:
+        "Conducts structured multilingual MER interviews with adaptive follow-up questions and real-time second-speaker detection.",
+    },
+  },
+  {
+    slug: "kokoro-offline-tts",
+    title: "Sub-Second Offline Kokoro TTS",
+    shortDescription:
+      "Local neural text-to-speech service powered by Kokoro TTS streaming clear audio with <1s latency and synchronized word-by-word captions.",
+    role: "SDE (Backend & Applied AI) · CarePlix",
+    year: "2023–Present",
+    tags: ["Python", "Kokoro TTS", "FastAPI", "WebSockets", "Audio Streaming"],
+    featuredPattern: "waves",
+    image: "/images/project-lipguard.jpg",
+    heroSummary:
+      "Replaced cloud TTS round-trips with a locally deployed Kokoro TTS streaming service delivering natural speech in under one second with synchronized word-level captions.",
+    challenge:
+      "External cloud TTS APIs introduced conversational latency and recurring per-character cost in interactive clinical voice workflows.",
+    solution:
+      "Deployed Kokoro TTS locally behind a streaming FastAPI/WebSocket service that chunks and streams audio with <1s time-to-first-audio alongside word-by-word caption timestamps.",
+    resultsHeadline: "<1s local neural TTS with zero cloud cost",
+    resultsDescription:
+      "Eliminated external TTS API latency and per-character billing while keeping live clinical captions tightly synchronized with playback.",
+    metrics: [
+      { label: "Latency", value: "<1s" },
+      { label: "Hosting", value: "Offline / Local" },
+      { label: "Captions", value: "Word-by-Word" },
+    ],
+    architectureNote: {
+      highlight: "Local Kokoro TTS + Streaming WebSockets",
+      detail:
+        "Streams neural speech chunks directly from local infrastructure with synchronized word-level caption timing.",
+    },
+  },
+  {
+    slug: "ai-blacky",
+    title: "AI-Blacky (Ubuntu AI Agent)",
+    shortDescription:
+      "Desktop & CLI AI agent for Ubuntu built with TypeScript, Electron, React, NVIDIA NIM, and OpenRouter—featuring Build, Search, Voice, and PPT modes.",
+    role: "Open-Source Project",
+    year: "2026",
+    tags: ["TypeScript", "Electron", "React", "Node.js", "NVIDIA NIM", "OpenRouter"],
+    featuredPattern: "waves",
+    image: "/images/project-lipguard.jpg",
+    heroSummary:
+      "Built an Ubuntu/Linux desktop and CLI AI agent that translates natural-language instructions into real terminal execution, file search, themed PowerPoint generation, and persistent conversational workflows.",
+    challenge:
+      "Routine Linux system tasks, file lookups, and quick presentation drafting often require bouncing between terminals, docs, and separate tools with no unified local assistant.",
+    solution:
+      "Developed a dual CLI + Electron/React GUI agent in TypeScript supporting Build, Search, Voice, and PPT modes, conversation memory, real-time command output streaming, and pluggable LLM routing across NVIDIA NIM (Llama 3.1, Nemotron 4 340B, Mistral Large 2, Qwen Coder 32B) and OpenRouter.",
+    resultsHeadline: "Multi-mode Linux AI agent with GUI & CLI",
+    resultsDescription:
+      "Unifies natural-language shell automation, file discovery, voice input, and themed PowerPoint generation in a single TypeScript desktop and terminal app.",
+    metrics: [
+      { label: "Modes", value: "4 Modes" },
+      { label: "Providers", value: "NIM / OR" },
+      { label: "Interfaces", value: "GUI + CLI" },
+    ],
+    architectureNote: {
+      highlight: "Electron + React + TypeScript + NVIDIA NIM / OpenRouter",
+      detail:
+        "Routes brain/fast/coding tasks to configurable models via environment variables and ~/.config/ubuntu-ai-agent/config.json.",
+    },
+    repoUrl: "https://github.com/Pritampy/AI-Blacky",
+  },
+  {
+    slug: "gesture-audio",
+    title: "GestureAudio",
+    shortDescription:
+      "Real-time CPU hand-gesture system volume controller using OpenCV, MediaPipe (21 hand landmarks), and Pycaw with jitter smoothing.",
+    role: "Open-Source Project",
+    year: "2023",
+    tags: ["Python", "OpenCV", "MediaPipe", "Pycaw", "Computer Vision"],
+    featuredPattern: "waves",
+    image: "/images/project-biometric.jpg",
+    heroSummary:
+      "Built a GPU-free desktop volume controller tracking 21 MediaPipe hand landmarks in real time and mapping pinch distance to system audio with shake smoothing.",
+    challenge:
+      "Raw webcam hand landmark tracking suffers from micro-jitter that causes abrupt, uncomfortable volume jumps on CPU-only laptops.",
+    solution:
+      "Combined OpenCV capture, MediaPipe 21-point hand landmark detection, and Pycaw audio endpoints with temporal smoothing to map finger distance smoothly to system volume.",
+    resultsHeadline: "Smooth 21-point CPU hand-tracking audio control",
+    resultsDescription:
+      "Runs smoothly on standard laptop CPUs without GPU hardware while preventing erratic volume spikes via landmark smoothing.",
+    metrics: [
+      { label: "Landmarks", value: "21-Point" },
+      { label: "Compute", value: "CPU Only" },
+      { label: "Audio", value: "Pycaw" },
+    ],
+    architectureNote: {
+      highlight: "OpenCV + MediaPipe + Pycaw",
+      detail:
+        "Tracks finger pinch distance on CPU and applies smoothing before updating OS master volume.",
+    },
+    repoUrl: "https://github.com/Pritampy/Hand-Gesture-Volume-Control",
+  },
+  {
+    slug: "fhir-abha-interoperability",
+    title: "FHIR & ABHA Serverless APIs",
+    shortDescription:
+      "REST and WebSocket APIs compliant with HL7 FHIR and integrated with India's ABHA health ID ecosystem using Redis caching and AWS.",
+    role: "SDE (Backend & Cloud) · CarePlix",
+    year: "2023–Present",
+    tags: ["FastAPI", "FHIR", "ABHA", "Redis", "PostgreSQL", "AWS"],
+    featuredPattern: "grid",
+    image: "/images/project-lipguard.jpg",
+    heroSummary:
+      "Architected FHIR-compliant REST and WebSocket APIs integrating India's ABHA (ABDM) health ID system with encrypted sessions, audit logs, Redis caching, and AWS serverless orchestration.",
+    challenge:
+      "National health ID interoperability requires strict HL7 FHIR payload compliance, encrypted data exchange, and tamper-evident audit logging without sacrificing API responsiveness.",
+    solution:
+      "Built modular FastAPI REST and WebSocket services modeling localized FHIR resources for ABHA linking, backed by Redis caching, PostgreSQL persistence, and AWS serverless orchestration.",
+    resultsHeadline: "Production-grade national health interoperability",
+    resultsDescription:
+      "Enabled secure, auditable FHIR/ABHA data exchange across large healthcare deployments with low-latency Redis-cached endpoints.",
+    metrics: [
+      { label: "Standard", value: "HL7 FHIR" },
+      { label: "Ecosystem", value: "ABHA / ABDM" },
+      { label: "Stack", value: "Redis + AWS" },
+    ],
+    architectureNote: {
+      highlight: "FastAPI + HL7 FHIR + ABHA + Redis + AWS",
+      detail:
+        "Combines encrypted sessions, audit logging, and Redis-cached serverless orchestration for compliant clinical data exchange.",
+    },
+  },
+  {
     slug: "fitness-point-biometric",
     title: "Fitness Point / E-One Biometric",
     shortDescription:
@@ -193,95 +375,97 @@ export const projects: Project[] = [
     liveUrl: "https://fitness-points.netlify.app/",
   },
   {
-    slug: "brain-tumor-detection",
-    title: "Brain Tumor Detection (MRI + Radiomics)",
+    slug: "mail-curator",
+    title: "Mail Curator (Kinetic Gmail Cleaner PWA)",
     shortDescription:
-      "Published final-year MRI classifier combining VGG19 deep learning with texture, shape & intensity radiomics (92–95% accuracy).",
-    role: "Final Year Research Project · EIILM Kolkata",
-    year: "2023",
-    tags: ["Python", "TensorFlow/Keras", "VGG19", "OpenCV", "Flask", "Radiomics"],
-    featuredPattern: "waves",
-    image: "/images/project-mri.jpg",
-    heroSummary:
-      "Automated classifier for benign and malignant brain tumors from MRI scans combining a VGG19 CNN with radiomics-inspired feature extraction and a Flask inference API.",
-    challenge:
-      "Low-contrast and artifact-affected MRI scans often degrade pure CNN accuracy, while heavy architectures create deployment overhead for clinical workflows.",
-    solution:
-      "Applied denoising, skull-stripping, intensity normalization, and augmentation; benchmarked VGG19 against ResNet50 and MobileNetV2; fused texture, shape, and intensity radiomics features; and built a real-time Flask inference service.",
-    resultsHeadline: "92–95% accuracy & published research",
-    resultsDescription:
-      "Achieved 92–95% accuracy across independent test sets and published the findings in the university's annual research magazine (Innovation Section).",
-    metrics: [
-      { label: "Test Accuracy", value: "92–95%" },
-      { label: "Backbone", value: "VGG19" },
-      { label: "Publication", value: "Innovation" },
-    ],
-    architectureNote: {
-      highlight: "VGG19 CNN + Radiomics + Flask",
-      detail:
-        "Selected VGG19 for the best accuracy-to-complexity trade-off and reinforced robustness on noisy scans with radiomics features.",
-    },
-  },
-  {
-    slug: "clinical-voice-fhir-abha",
-    title: "15-Language Voice Agent, Kokoro TTS & FHIR/ABHA",
-    shortDescription:
-      "Multilingual MER voice agent, sub-second offline Kokoro TTS, and FHIR/ABHA serverless APIs with Redis & AWS.",
-    role: "SDE (Backend & Applied AI) · CarePlix",
-    year: "2023–Present",
-    tags: ["FastAPI", "Kokoro TTS", "GPT-4o-mini", "ElevenLabs", "FHIR", "ABHA", "Redis", "AWS"],
+      "Swipe-based Gmail inbox cleaner PWA built with React, TypeScript, Express, MongoDB, and Google OAuth 2.0—with smart filters, scheduled rules, snooze, and analytics.",
+    role: "Open-Source Project",
+    year: "2026",
+    tags: ["TypeScript", "React", "Express.js", "MongoDB", "Gmail API", "OAuth 2.0"],
     featuredPattern: "grid",
-    image: "/images/project-lipguard.jpg",
+    image: "/images/project-biometric.jpg",
     heroSummary:
-      "Built a 15-language medical examination report (MER) voice agent, local sub-second Kokoro TTS streaming, and FHIR-compliant ABHA backend orchestration.",
+      "Built a progressive web app (Kinetic) that turns Gmail triage into a fast swipe-based workflow backed by Google OAuth 2.0, smart auto-categorization filters, scheduled cleanup rules, and bulk actions.",
     challenge:
-      "Cloud TTS latency and single-language workflows slowed clinical interviews, while national health ID integration demanded strict FHIR compliance, encryption, and auditability.",
+      "Cluttered Gmail inboxes make manual triage tedious, and existing bulk cleanup tools lack mobile-friendly gesture workflows combined with persistent rules and analytics.",
     solution:
-      "Built a 15-language MER agent using FastAPI, GPT-4o-mini, and ElevenLabs with follow-up questioning and second-speaker detection; replaced cloud TTS with local Kokoro TTS streaming word-by-word captions under 1s; and implemented REST/WebSocket FHIR & ABHA APIs with Redis caching and AWS.",
-    resultsHeadline: "Sub-second offline speech & national health interoperability",
+      "Developed a React/Vite/Tailwind PWA frontend talking to a Node.js/Express REST API with MongoDB (Mongoose) persistence and Google OAuth 2.0 Gmail API integration—supporting swipe-to-delete/skip, snoozing, quick replies, scheduled cleanup rules, and an activity dashboard.",
+    resultsHeadline: "Swipe-first Gmail triage & rule automation PWA",
     resultsDescription:
-      "Enabled large healthcare deployments with encrypted sessions, audit logs, and low-latency multilingual clinical voice automation.",
+      "Combines gesture-based inbox cleanup, batch actions, scheduled rules, and analytics deployed across Firebase Hosting (frontend) and Render (backend).",
     metrics: [
-      { label: "Languages", value: "15" },
-      { label: "Local TTS", value: "<1s" },
-      { label: "Standard", value: "FHIR / ABHA" },
+      { label: "Auth", value: "OAuth 2.0" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Type", value: "PWA" },
     ],
     architectureNote: {
-      highlight: "FastAPI + Kokoro TTS + FHIR/ABHA",
+      highlight: "React + TypeScript + Express.js + MongoDB + Gmail API",
       detail:
-        "Combines local neural speech synthesis and speaker-aware clinical interviewing with Redis-cached AWS serverless orchestration.",
+        "Exposes REST endpoints for email actions, filters, rules, snoozes, and analytics with Firebase Hosting and Render deployment.",
     },
+    repoUrl: "https://github.com/Pritampy/mail-Curator",
   },
   {
     slug: "localit-hyperlocal-commerce",
-    title: "LocalIt, NutriScale & GestureAudio",
+    title: "LocalIt",
     shortDescription:
-      "Hyperlocal multi-vendor commerce engine (React/Python/MySQL), Redis-cached nutrition API on AWS, and real-time CPU hand-gesture audio control.",
-    role: "Open-Source & Personal Projects",
-    year: "2023–2025",
-    tags: ["React", "Python", "MySQL", "AWS", "Redis", "OpenCV", "MediaPipe"],
+      "Hyperlocal multi-vendor commerce platform built with React, Python, and MySQL for live local inventory discovery and shopping.",
+    role: "Full-Stack Developer · Personal Project",
+    year: "2024",
+    tags: ["React", "Python", "MySQL", "REST APIs"],
     featuredPattern: "waves",
     image: "/images/project-biometric.jpg",
     heroSummary:
-      "Three focused engineering builds spanning hyperlocal multi-vendor commerce (LocalIt), nutrition estimation APIs (NutriScale), and 21-point CPU hand tracking (GestureAudio).",
+      "Built a hyperlocal multi-vendor commerce engine connecting nearby sellers and shoppers with relational inventory tracking and real-time product discovery.",
     challenge:
-      "Exploring practical systems problems across multi-vendor inventory REST APIs, low-latency health nutrition lookups, and real-time computer vision without GPU hardware.",
+      "Local independent stores often lack unified multi-vendor catalogs and live stock visibility for nearby customers.",
     solution:
-      "Built LocalIt with React, Python, and MySQL for multi-seller local shopping; NutriScale on Python, AWS, and Redis for portion-adjusted nutrient estimation; and GestureAudio with OpenCV, MediaPipe, and Pycaw tracking 21 hand landmarks on CPU with shake smoothing.",
-    resultsHeadline: "Full-stack, cloud API & CPU vision builds",
+      "Designed a React frontend backed by Python REST APIs and a normalized MySQL schema handling vendor onboarding, product catalogs, stock availability, and order flows.",
+    resultsHeadline: "Multi-vendor hyperlocal commerce engine",
     resultsDescription:
-      "Demonstrates breadth across relational multi-vendor backends, Redis-cached cloud APIs, and real-time computer vision.",
+      "Delivered end-to-end relational backend architecture and storefront UX supporting concurrent local sellers and live inventory queries.",
     metrics: [
-      { label: "LocalIt", value: "Multi-Vendor" },
-      { label: "NutriScale", value: "Redis + AWS" },
-      { label: "GestureAudio", value: "21-Pt CPU" },
+      { label: "Model", value: "Multi-Vendor" },
+      { label: "Frontend", value: "React" },
+      { label: "Database", value: "MySQL" },
     ],
     architectureNote: {
-      highlight: "Python + React + MediaPipe + AWS",
+      highlight: "React + Python REST APIs + MySQL",
       detail:
-        "Each project targets a concrete latency or usability constraint—live stock discovery, repeat-query caching, and GPU-free landmark smoothing.",
+        "Normalizes multi-seller catalogs, live stock tracking, and hyperlocal order management over relational SQL storage.",
     },
-    repoUrl: "https://github.com/pritampy",
+    repoUrl: "https://github.com/Pritampy?tab=repositories",
+  },
+  {
+    slug: "nutriscale-nutrition-api",
+    title: "NutriScale",
+    shortDescription:
+      "Low-latency nutrition estimation API built with Python, AWS, and Redis caching for fast portion-adjusted nutrient lookups.",
+    role: "Backend Engineer · Personal Project",
+    year: "2024",
+    tags: ["Python", "AWS", "Redis", "REST APIs"],
+    featuredPattern: "grid",
+    image: "/images/project-biometric.jpg",
+    heroSummary:
+      "Engineered a cloud nutrition estimation API with portion-adjusted nutrient calculations and Redis caching to accelerate repeat food queries.",
+    challenge:
+      "Repeated nutritional lookup and portion-scaling calculations add unnecessary latency and compute overhead under frequent API requests.",
+    solution:
+      "Built a Python backend deployed on AWS with Redis caching for hot food items and deterministic portion-adjusted macro/micronutrient computation.",
+    resultsHeadline: "Cached cloud nutrition estimation API",
+    resultsDescription:
+      "Reduced repeat query latency and compute load by pairing portion-scaling logic with AWS-hosted Redis caching.",
+    metrics: [
+      { label: "Caching", value: "Redis" },
+      { label: "Cloud", value: "AWS" },
+      { label: "Backend", value: "Python" },
+    ],
+    architectureNote: {
+      highlight: "Python + Redis + AWS",
+      detail:
+        "Serves fast portion-adjusted nutrition calculations with cache-aside lookup optimization for frequently queried foods.",
+    },
+    repoUrl: "https://github.com/Pritampy?tab=repositories",
   },
 ];
 

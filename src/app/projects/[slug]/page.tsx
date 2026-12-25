@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Lock } from "lucide-react";
 import { ProjectArtwork } from "@/components/artwork";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -89,7 +89,7 @@ async function ProjectDetailContent({
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               )}
-              {project.repoUrl && (
+              {project.repoUrl ? (
                 <a
                   href={project.repoUrl}
                   target="_blank"
@@ -97,6 +97,14 @@ async function ProjectDetailContent({
                   className={buttonVariants({ variant: "secondary" })}
                 >
                   Source code
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  className={buttonVariants({ variant: "secondary" })}
+                >
+                  <Lock className="size-3.5" aria-hidden="true" />
+                  Proprietary · Contact me
                 </a>
               )}
             </div>

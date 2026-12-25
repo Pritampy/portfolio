@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { ProjectArtwork } from "@/components/artwork";
 import { FadeIn, HoverLift, TextMaskReveal } from "@/components/motion";
 import { ContactSection } from "@/components/sections/contact-section";
@@ -41,9 +41,17 @@ export default function ProjectsIndexPage() {
                       <CardHeader className="p-5">
                         <div className="flex items-start justify-between gap-3">
                           <div className="space-y-1.5">
-                            <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                              {project.year}
-                            </span>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                                {project.year}
+                              </span>
+                              {!project.repoUrl && (
+                                <span className="inline-flex items-center gap-1 rounded-sm border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                                  <Lock className="size-2.5" aria-hidden="true" />
+                                  Proprietary
+                                </span>
+                              )}
+                            </div>
                             <CardTitle className="group-hover:underline underline-offset-4">
                               {project.title}
                             </CardTitle>
